@@ -2,7 +2,7 @@
  * Renders one corpus case through the kit's Svelte original and through the
  * Vue port, each on the server, each with the same id prefix.
  */
-import { ChevronDown as SvelteChevron } from '@lucide/svelte';
+import SvelteChevron from '@lucide/svelte/icons/chevron-down';
 import * as Kit from '@lyeve-labs/ui-kit';
 import { createRawSnippet, type Component as SvelteComponent } from 'svelte';
 import { render } from 'svelte/server';

@@ -44,8 +44,16 @@ const BOOLEAN = new Set([
   'selected',
 ]);
 
-/** Attributes whose value is, or lists, an id. */
-const ID_REFS = new Set(['id', 'for', 'aria-describedby', 'aria-labelledby', 'aria-controls', 'name']);
+/** Attributes whose value is, or lists, an id, and the region id a form message carries for hydration. */
+const ID_REFS = new Set([
+  'id',
+  'for',
+  'aria-describedby',
+  'aria-labelledby',
+  'aria-controls',
+  'name',
+  'data-fill',
+]);
 
 const VOID = new Set([
   'area',
