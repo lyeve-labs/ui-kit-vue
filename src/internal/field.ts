@@ -43,11 +43,16 @@ export const CONTROL_MULTILINE =
  * The border a control carries at rest, under the pointer and on focus. The
  * kit also paints a suggested value violet, which needs its form assistant, so
  * that branch is not ported.
+ *
+ * A disabled field does not answer the pointer, so the hover waits for
+ * not-disabled and not-aria-disabled. Those raise its specificity above the
+ * focus border's, so the hover also waits for not-focus, and a focused field
+ * under the pointer keeps its focus border.
  */
 export function controlBorder(error: boolean): string {
   return error
     ? `border-danger focus:border-danger ${CONTROL_FOCUS_RING} focus-visible:ring-danger`
-    : 'border-line hover:border-line-strong focus:border-focus';
+    : 'border-line not-disabled:not-aria-disabled:not-focus:hover:border-line-strong focus:border-focus';
 }
 
 /**
