@@ -57,6 +57,7 @@
     "@sveltejs/vite-plugin-svelte": "5.1.1",
     "@types/node": "24.19.2",
     "@vitejs/plugin-vue": "6.0.10",
+    "jsdom": "31.0.0",
     "parse5": "8.0.0",
     "publint": "0.3.25",
     "svelte": "5.57.2",

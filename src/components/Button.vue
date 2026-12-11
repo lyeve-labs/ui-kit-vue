@@ -82,18 +82,38 @@ const resolvedHref = computed(() => safeHref(props.href));
 // href, which takes it out of the tab order.
 const inert = computed(() => props.disabled || props.loading);
 
+// Every click listener goes through the guard, whatever its modifiers:
+// `@click.once` and `@click.capture` arrive as their own keys and would
+// otherwise bind to the element and run on a refused press. A once listener
+// is spent on the first press the button accepts, not on one it refuses.
+const CLICK = /^onClick(?:Once|Capture|Passive)*$/;
+const spent = new Set<string>();
+
+type Handler = (e: MouseEvent) => void;
+
 const rest = computed(() => {
-  const { class: _class, onClick: _onClick, ...others } = attrs;
+  const others: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(attrs)) {
+    if (key === 'class') continue;
+    if (!CLICK.test(key)) {
+      others[key] = value;
+      continue;
+    }
+    const once = key.includes('Once');
+    const handlers = [value].flat() as (Handler | undefined)[];
+    const guarded = (e: MouseEvent) => {
+      if (inert.value || spent.has(key)) return;
+      if (once) spent.add(key);
+      for (const h of handlers) h?.(e);
+    };
+    const bound = key.replace('Once', '');
+    others[bound] = [others[bound] ?? []].flat().concat(guarded);
+  }
   return others;
 });
 
-function activate(e: MouseEvent) {
-  if (inert.value) {
-    e.preventDefault();
-    return;
-  }
-  const handler = attrs.onClick as ((e: MouseEvent) => void) | ((e: MouseEvent) => void)[] | undefined;
-  for (const h of [handler].flat()) h?.(e);
+function refuse(e: MouseEvent) {
+  if (inert.value) e.preventDefault();
 }
 </script>
 
@@ -108,7 +128,7 @@ function activate(e: MouseEvent) {
     :aria-busy="loading ? 'true' : undefined"
     :tabindex="disabled ? -1 : undefined"
     v-bind="rest"
-    @click="activate"
+    @click="refuse"
   >
     <span class="grid min-w-0 grow grid-cols-[minmax(0,1fr)] gap-[inherit] [justify-content:inherit]">
       <span
@@ -128,7 +148,7 @@ function activate(e: MouseEvent) {
     :aria-busy="loading ? 'true' : undefined"
     :class="[cls, $attrs.class]"
     v-bind="rest"
-    @click="activate"
+    @click="refuse"
   >
     <span class="grid min-w-0 grow grid-cols-[minmax(0,1fr)] gap-[inherit] [justify-content:inherit]">
       <span
