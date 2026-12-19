@@ -2,18 +2,32 @@
 
 Vue 3 components drawn from [ui-kit](https://github.com/lyeve-labs/ui-kit),
 the Svelte 5 component library behind LyEve. Each component renders the same
-markup and classes as its Svelte original, so the kit's compiled stylesheet,
+markup and classes as its Svelte original. The kit's compiled stylesheet,
 `site.css`, styles a Vue page the way it styles a Svelte one.
 
-Nothing is published yet. The components are the ones a page for visitors
-draws with: SectionHeading, Button, Card, Badge, Accordion, AccordionItem,
-Field, Label, Input, Textarea, Checkbox, FormMessage, Section, Columns,
-Prose, Image, Quote, NavBar, Footer and Gallery. Each renders on the server
-with no script and no inline handler, and a parity test renders every case
-in its corpus through the Svelte original and the Vue port and fails on any
-difference in the markup.
+The package ports the twenty components a page for visitors draws with:
+SectionHeading, Button, Card, Badge, Accordion, AccordionItem, Field, Label,
+Input, Textarea, Checkbox, FormMessage, Section, Columns, Prose, Image,
+Quote, NavBar, Footer and Gallery.
+
+Each one renders on the server with no script and no inline handler. A
+parity test renders every case in its corpus through the Svelte original and
+the Vue port, and it fails on any difference in the markup.
 
 ## Use
+
+The package is not on npm yet. Until its first release, build it from this
+repository:
+
+1. Install Node 24 or newer and pnpm 11. `mise install` sets up the exact
+   versions this repository pins.
+2. Run `pnpm install`.
+3. Run `pnpm build`. It writes `dist/` with the components, their type
+   declarations and `site.css`, and ends with publint's `All good!`.
+4. Run `pnpm pack`. It writes `lyeve-labs-ui-kit-vue-0.1.0.tgz`, which
+   another project can install.
+
+Then import the components and the stylesheet:
 
 ```ts
 import { Button, Card } from '@lyeve-labs/ui-kit-vue';
@@ -52,8 +66,13 @@ as the original does when no form assistant surrounds it.
 
 ## Branches
 
-`main` holds tagged releases, and `dev` is where work lands. Branch from
-`dev` and open pull requests against `dev`.
+`main` holds tagged releases, and `dev` is where work lands. Both take merge
+commits only.
+
+1. Branch from `dev`.
+2. Run `pnpm check`, `pnpm test` and `pnpm build`. CI runs the same three on
+   every pull request.
+3. Open the pull request against `dev`.
 
 ## License
 
